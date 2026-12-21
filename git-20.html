@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 декабря · Bash и Git · 23 упражнения</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f4fa;--fg:#20223b;--sub:#5f647b;--edge:#dbdfea;--paper:#fff;--soft:#f7f8fb;--tag:#eeebff;--violet:#5b43bb;--green:#107051;--mint:#e1f7ed;--term:#181e30;--code:#e1f5fe;--nav:#fffffffa;--shadow:0 6px 24px #17234005}
+@media(prefers-color-scheme:dark){:root{--bg:#11131d;--fg:#f4f5ff;--sub:#b1bad3;--edge:#363c53;--paper:#1c2030;--soft:#242a3d;--tag:#342b59;--violet:#c3b4ff;--green:#82e6c6;--mint:#183930;--term:#101522;--nav:#191d2bfa}}
+*{box-sizing:border-box}html{scroll-padding-top:82px}body{margin:0;color:var(--fg);background:var(--bg);font:16px/1.64 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main,nav,footer{max-width:970px;margin:auto;padding:0 24px}
+header{background:var(--nav);border-bottom:1px solid var(--edge);position:sticky;top:0;z-index:10}
+nav,.tabs,.actions,.meta{display:flex;align-items:center;gap:12px}nav{justify-content:space-between;height:68px}.tabs{gap:4px}a{text-decoration:none;color:var(--violet);font-weight:650}nav a,.light,button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 13px;border-radius:10px;font:inherit;font-weight:650;font-size:14px;cursor:pointer;border:none;color:var(--sub)}
+nav a:hover,nav a.active,.light{color:var(--violet);background:var(--tag)}button:disabled{opacity:.42;cursor:default}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.brand{font-size:15px;display:flex;align-items:center;gap:10px;font-weight:760}.mark{background:#7558dd;color:white;border-radius:10px;padding:2px 8px;font:700 19px/1.6 monospace}.counter{font-size:13px;font-weight:700;color:var(--green);min-width:50px;text-align:right}progress{width:85px;height:7px;accent-color:var(--green);display:block}.meter{display:flex;align-items:center;gap:8px}
+.hero{margin:30px 0 24px;border-radius:22px;padding:32px 38px;display:flex;align-items:center;justify-content:space-between;gap:24px;color:#fff;background:linear-gradient(112deg,#222347,#3f327c);border:1px solid #ffffff1a}.hero p{margin:0;color:#e3defb}.hero svg{flex:0 1 173px;max-width:23%;margin-right:4px}.eyebrow,.hero small,.block small{font-weight:740;color:var(--violet);text-transform:uppercase;letter-spacing:1.55px;font-size:12px}.hero small{color:#c8bdfb}
+h1,h2,h3,h4{line-height:1.23;letter-spacing:-.03em}h1{font-size:clamp(25px,4.2vw,40px);margin:9px 0 10px}h2{font-size:29px;margin:6px 0 16px}h3{font-size:22px;margin:32px 0 12px}h4{font-size:18px;margin:0}p{margin:10px 0 16px}li+li{margin-top:8px}ol{padding-left:22px}
+.paper,.item,.solution{background:var(--paper);border:1px solid var(--edge);border-radius:18px;padding:clamp(18px,4vw,36px);box-shadow:var(--shadow)}.intro{max-width:76ch;color:var(--sub);font-size:17px}
+.panel,.demo{padding:18px 22px;background:var(--soft);border-radius:14px;margin:18px 0 22px}.panel h3{margin-top:0}.panel p:last-child{margin-bottom:0}
+.tip{padding:13px 15px;border-radius:10px;background:var(--mint);color:var(--green);font-size:15px}.quiet,.block p,.meta,footer{font-size:14px;color:var(--sub)}
+.ports,.rowdata{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 18px}.rowdata{grid-template-columns:repeat(3,1fr);margin:0 0 12px}.ports div,.rowdata div{background:var(--soft);border:1px solid var(--edge);border-radius:12px;padding:12px;font-size:14px}.rowdata div{background:var(--paper);font:700 22px/1.4 ui-monospace,monospace;text-align:center}.ports b{display:block;font:650 17px/1.8 ui-monospace,monospace}.ports small,.rowdata small{display:block;font:650 13px/1.5 -apple-system,sans-serif;color:var(--violet)}
+.rowdata div:last-child small,.rowdata div:last-child b{color:var(--green)}.actions{justify-content:space-between}.actions span{color:var(--sub);font-size:13px}
+.primary,button{background:#6246ca;color:white;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:10px 16px;font-weight:650}.primary{margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed;margin:14px 0 22px}th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}th{color:var(--sub);font-size:13px;background:var(--soft)}td:first-child,th:first-child{width:36%}
+code,kbd{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:.92em;white-space:break-spaces;overflow-wrap:anywhere;border-radius:5px;padding:2px 4px;color:var(--violet);background:var(--tag)}kbd{color:var(--fg);border:1px solid var(--edge);background:var(--paper)}
+pre{background:var(--term);border-radius:12px;padding:15px 19px;line-height:1.7;overflow:auto;tab-size:4}pre code{font-size:14px;color:var(--code);background:none;white-space:pre;padding:0;overflow-wrap:normal}
+.block{margin:32px 0 14px}.block h3{margin:5px 0}.block p{margin:6px 0}.item{margin:12px 0;padding:20px 24px}.item label{display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-weight:720;font-size:18px;line-height:1.4}.item p{margin:12px 0}.item input{accent-color:var(--green);height:20px;width:20px;flex-shrink:0;margin:3px 0 0;cursor:pointer}.taskno{font-weight:750;color:var(--violet);margin-right:6px}.item.done{border-color:var(--green)}.item.done .taskno{color:var(--green)}.meta{font-weight:600;flex-wrap:wrap;font-size:12px;gap:10px;margin:0 0 9px}.meta b{background:var(--tag);color:var(--violet);border-radius:6px;padding:3px 8px}
+summary{cursor:pointer;color:var(--violet);font-weight:650}details p{font-size:15px}.hint summary{font-size:14px}.hint p{color:var(--sub);margin-bottom:0}.solution{padding:0;margin:10px 0;border-radius:14px;overflow:hidden}.solution summary{padding:16px 21px;color:var(--fg)}.solution[open] summary{border-bottom:1px solid var(--edge);background:var(--soft)}.solution summary::marker{color:var(--violet)}.inside{padding:18px 21px}.inside .label{font-weight:660;font-size:14px;color:var(--sub);margin-top:10px}.inside pre{margin:7px 0 12px}.inside a{font-size:14px}.key{padding:13px 14px;background:var(--mint);border-radius:10px;color:var(--green);font-size:14px}.key code{background:none;color:inherit;font-weight:720}.inside .key{margin-bottom:12px}
+footer{padding-top:30px;padding-bottom:50px}.footerlink{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:25px 0 0}
+@media(max-width:730px){main,nav,footer{padding-left:14px;padding-right:14px}.brand,.hero svg,progress{display:none}.hero{padding:22px;margin-top:18px}.ports{grid-template-columns:repeat(2,1fr)}.panel,.demo,.item{padding:15px}.rowdata div{padding:8px 2px}.rowdata small{font-size:11px}body{font-size:15px}h2{font-size:25px}h3{font-size:20px}nav{height:56px;gap:5px}nav a{font-size:13px;padding:7px}.tabs{gap:1px}.counter{font-size:12px}.inside{padding:14px}.solution summary{padding:14px}td{padding:8px 5px}table{font-size:14px}code{font-size:.9em}.actions button{font-size:13px;padding:9px}.actions{gap:5px}pre{padding:13px}pre code{font-size:13px}}
+@media print{header,.actions,.footerlink,.primary{display:none}.paper{border:none}.item,.solution,pre{break-inside:avoid}pre code{color:#111;white-space:pre-wrap}pre{border:1px solid #888}.hero,.hero p,.hero small{color:#111;background:none}.hero svg{display:none}body{font-size:12pt}main{padding:0}}
+</style></head>
+<body><header><nav>
+<div class="brand"><span class="mark">&gt;_</span> Практика</div>
+<div class="tabs"><a href="#learn">Разбор</a><a href="#tasks">Задания</a><a href="#answers">Решения</a></div>
+<div class="meter"><progress id="progress" value="0" max="23" aria-label="Выполнено заданий"></progress><span class="counter" id="counter">0 из 23</span></div>
+</nav></header>
+<main><div class="hero"><div><small>20 декабря &nbsp; / &nbsp; Bash и Git</small><h1>От журнала до коммита</h1><p>23 задания в терминале VS Code · №6–28 в плане</p></div>
+<svg viewBox="0 0 182 96" fill="none" aria-hidden="true"><path d="M12 67H169" stroke="#bcaeff" stroke-width="4"/><path d="M37 67C60 67 45 21 73 21H106C137 21 118 67 147 67" stroke="#64e3c2" stroke-width="4"/><g stroke="#c6bbff" stroke-width="4" fill="#362963"><circle cx="13" cy="67" r="7"/><circle cx="41" cy="67" r="7"/><circle cx="91" cy="67" r="7"/><circle cx="145" cy="67" r="7"/></g><g stroke="#65e4c2" stroke-width="4" fill="#362963"><circle cx="73" cy="21" r="7"/><circle cx="106" cy="21" r="7"/></g><circle cx="169" cy="67" r="8" fill="#fff"/></svg>
+</div><section class="paper" id="learn">
+<div class="eyebrow">01 &nbsp; / &nbsp; Разбор</div>
+<h2>С чего начать</h2>
+<p class="intro">Ты получаешь журнал загрузки заказов. Сначала найдёшь ошибки, проверишь платежи и подготовишь данные. Затем сохранишь изменения скрипта в Git, объединишь правки двух разработчиков и отправишь ветку в учебный репозиторий.</p>
+<div class="panel">
+<h3>Открой два окна</h3>
+<ol>
+<li>Распакуй архив полностью. В VS Code выбери <b>File → Open Folder</b> и открой всю папку <code>git-20</code>. Эту памятку можно оставить рядом в браузере.</li>
+<li>Слева в VS Code щёлкни правой кнопкой по <code>project</code> и выбери <b>Open in Integrated Terminal</b>. На Mac удобно пользоваться zsh или Bash. Если сбоку приглашения стоят символы <code>&gt;&gt;&gt;</code>, сначала выйди из Python через <code>exit()</code>.</li>
+<li>Набирай команды в терминале внизу, нажимай <kbd>Enter</kbd> после каждой строки. Файлы редактируй сверху и сохраняй через <kbd>⌘S</kbd>. После сохранения Git видит правку на диске.</li>
+</ol>
+<pre><code>pwd
+ls
+git --version</code></pre>
+<p>Первая команда должна показать путь, заканчивающийся на <code>git-20/project</code>. Вторая перечислит файлы и папки. Третья покажет версию Git. Нужен Git с командами <code>switch</code> и <code>restore</code> (2.23+). Если терминал открылся в корне <code>git-20</code>, введи <code>cd project</code>.</p>
+<p class="tip">На старте не нужно запускать скрипты или заходить в GitHub. Все команды этой практики выполняются в копии архива на твоём компьютере.</p>
+</div>
+<h3>Где работать</h3>
+<p>У каждого блока своя папка. При смене блока открывай новый терминал через правую кнопку на указанной папке. Открытая вкладка с файлом сама по себе папку терминала не меняет.</p>
+<div class="ports"><div><small>01–11</small><b>project</b>Файлы и первый репозиторий</div><div><small>12–16</small><b>orders</b>Подготовка и коммит</div><div><small>17–22</small><b>team</b>История и ветки</div><div><small>23</small><b>review</b>Проверка состава</div></div>
+<p class="quiet">Дальше идут примеры синтаксиса. Вводить все команды подряд не нужно. Имена в примерах специально отличаются от имён в заданиях.</p>
+<h3>1. Терминал и пути</h3>
+<p>Терминал — окно для ввода команд. Bash и zsh их читают и запускают программы. Имя программы идёт первым, затем можно написать параметры и передать путь. Например, в <code>ls -a data</code> программа ls показывает содержимое папки data, а флаг -a включает скрытые имена.</p>
+<table><thead><tr><th>Команда</th><th>Что произойдёт</th></tr></thead><tbody>
+<tr><td><code>pwd</code></td><td>Покажет текущую папку. С неё начинается относительный путь.</td></tr>
+<tr><td><code>ls</code> и <code>ls -a</code></td><td>Покажут список файлов. Второй вариант включает имена с точкой в начале.</td></tr>
+<tr><td><code>cd data</code> · <code>cd ..</code></td><td>Вход в папку data и подъём к её родителю. Точка означает текущее место.</td></tr>
+<tr><td><code>cat app.log</code></td><td>Напечатает текст файла в терминале.</td></tr>
+<tr><td><code>cp -n a.txt b.txt</code></td><td>Скопирует файл под новым именем. При занятом имени -n защитит старый файл от перезаписи.</td></tr>
+</tbody></table>
+<h3>2. Как проверить путь и найти файлы</h3>
+<pre><code>folder="reports"
+[[ -d "$folder" ]] &amp;&amp; echo "Да" || echo "Нет"
+find . -type f -iname "*.txt"</code></pre>
+<p>В первой строке переменная получает текст. Вокруг знака равенства в Bash нет пробелов. Запись <code>"$folder"</code> подставляет значение целиком, даже с пробелами. Условие в двойных квадратных скобках само по себе молчит. При успехе сработает команда за <code>&amp;&amp;</code>, при неудаче — за <code>||</code>.</p>
+<p><code>-d</code> проверяет папку, <code>-f</code> обычный файл, <code>-e</code> существование пути, <code>-n</code> непустую строку. В команде find точка задаёт место поиска. <code>-type f</code> оставляет обычные файлы, <code>-iname</code> пропускает различия в регистре. Кавычки передают звёздочку самой программе find.</p>
+<h3>3. Журналы и конвейер</h3>
+<pre><code>grep -in "warn" server.log
+grep -ic "warn" server.log
+sort products.txt | uniq -c
+sed "/TRACE/d" server.log</code></pre>
+<p><b>grep</b> находит строки с текстом. Флаг <code>-i</code> уравнивает регистр, <code>-n</code> добавляет номера строк, <code>-c</code> выводит количество подходящих строк. Даже три слова warn в одной строке дают одну подходящую строку.</p>
+<p><b>Вертикальная черта</b> <code>|</code> передаёт вывод команды слева на вход команде справа. Например, строки «чай, кофе, чай» после сортировки идут в порядке «кофе, чай, чай». Теперь <code>uniq -c</code> видит рядом две одинаковые строки и посчитает их вместе.</p>
+<p><b>sed</b> читает строчку за строчкой. Между косыми чертами указан образец. Буква <code>d</code> исключает подходящую строку из вывода. В такой записи исходный файл остаётся целым.</p>
+<h3>4. Как awk читает таблицу</h3>
+<p>Для строки <code>18,Чай,75</code> передай запятую через <code>-F,</code>. В учебных данных внутри самих полей нет запятых. Таблицы с кавычками и запятыми внутри полей удобнее разбирать модулем csv в Python.</p>
+<div class="rowdata"><div><small>$1 · номер</small>18</div><div><small>$2 · товар</small>Чай</div><div><small>$3 · цена</small>75</div></div>
+<pre><code>awk -F, '{print $3}' shop.csv
+awk -F, 'NR &gt; 1 &amp;&amp; $3 &gt; 50 {s += $3} END {print s}' shop.csv</code></pre>
+<p>Программа awk заключена в одинарные кавычки, чтобы терминал оставил <code>$3</code> для самой awk. Номер строки хранит <code>NR</code>, вся строка лежит в <code>$0</code>. При наличии заголовка <code>NR &gt; 1</code> пропускает его. Внутри скобок <code>s += $3</code> прибавляет цену к накопленной сумме. Блок END выполняется один раз в конце.</p>
+<p>Чтобы найти пропуск, сравни поле с <code>""</code> или <code>"NULL"</code>. Пример условия — <code>($3 == "" || $3 == "NULL")</code>. Число 0 — полноценное значение. В действии <code>{print NR; exit}</code> первое слово печатает номер, последнее прекращает просмотр.</p>
+<h3>5. Три места, где может лежать версия одного файла</h3>
+<p><b>Репозиторий</b> — проект с историей. <code>git init</code> создаёт служебную папку .git. <b>Коммит</b> — сохранённая версия проекта с автором, сообщением и идентификатором. В обычной работе HEAD указывает на последний коммит активной ветки.</p>
+<p>Представь одну строку <code>limit = 5</code>. Ты хочешь зафиксировать новую версию. Нажимай шаги и смотри, какие значения переходят из одной колонки в другую.</p>
+<div class="demo">
+<div class="rowdata" aria-live="polite"><div><small>Диск</small><b id="disk">5</b></div><div><small>Индекс</small><b id="index">5</b></div><div><small>Коммит</small><b id="head">5</b></div></div>
+<p id="demotext">Все три версии совпадают. Сейчас файл содержит limit = 5.</p>
+<div class="actions"><button id="back" class="light" disabled>Назад</button><span id="stepno">1 из 5</span><button id="next">Следующий шаг →</button></div>
+</div>
+<p>Когда ты меняешь 5 на 10 и нажимаешь <kbd>⌘S</kbd>, меняется версия на диске. <code>git add</code> подготавливает содержимое на этот момент. Если потом сохранить 15, в индексе по-прежнему 10. Обычный <code>git commit -m</code> запишет 10. Правка до 15 останется на диске на потом.</p>
+<pre><code>git status --short
+git add report.py
+git diff --staged
+git commit -m "Добавляю отчёт"
+git show HEAD:report.py</code></pre>
+<table><thead><tr><th>Как читать статус</th><th>Что видит Git</th></tr></thead><tbody>
+<tr><td><code>?? test.csv</code></td><td>Новый файл ещё не отслеживается.</td></tr>
+<tr><td><code> M report.py</code></td><td>Изменения только в рабочей папке. Пробел перед M важен.</td></tr>
+<tr><td><code>M  report.py</code></td><td>Правка отслеживаемого файла уже в индексе.</td></tr>
+<tr><td><code>A  report.py</code></td><td>Подготовлен новый файл.</td></tr>
+<tr><td><code>MM report.py</code></td><td>Есть и подготовленная версия, и более свежая правка на диске.</td></tr>
+<tr><td><code>UU report.py</code></td><td>Есть конфликт двух правок. Нужно выбрать итоговое содержимое.</td></tr>
+</tbody></table>
+<p>В VS Code во вкладке Source Control изменения на диске находятся в разделе Changes, подготовленные изменения — в Staged Changes. Один файл может находиться сразу в обоих разделах.</p>
+<h3>6. Как проверить будущий коммит</h3>
+<table><tbody>
+<tr><td><code>git diff</code></td><td>Что поменялось на диске по сравнению с индексом. Для просмотра только одного файла добавь <code>-- report.py</code>.</td></tr>
+<tr><td><code>git diff --staged</code></td><td>Разница между последним коммитом и тем, что уже подготовлено. Флаг <code>--name-only</code> оставляет только имена.</td></tr>
+<tr><td><code>git log --oneline</code></td><td>По одной записи на коммит. В обычной линейной истории новые версии идут сверху. Для просмотра графа добавь <code>--graph --all</code>.</td></tr>
+<tr><td><code>git show HEAD:report.py</code></td><td>Показать содержимое файла в последнем коммите. Слово HEAD можно заменить коротким ID.</td></tr>
+<tr><td><code>git restore --staged file.txt</code></td><td>Снять файл с подготовки, оставив его содержимое на диске. Сохрани флаг <code>--staged</code>, чтобы команда работала с индексом.</td></tr>
+</tbody></table>
+<p>В выводе diff строка с минусом показывает прежнее содержимое, строка с плюсом — новое. Если открылся просмотр на весь терминал, нажми <kbd>q</kbd>.</p>
+<p>В файле <code>.gitignore</code> в корне правило <code>/temp/*.txt</code> скрывает новые TXT прямо в temp. Звёздочка не переходит через косую черту. Уже отслеживаемые файлы продолжают отслеживаться. <code>git status --short -uall</code> покажет имена новых файлов внутри папок, <code>git check-ignore -v путь</code> укажет совпавшее правило.</p>
+<h3>7. Ветки и конфликт</h3>
+<p>Ветка — имя, которое указывает на коммит. На новой ветке можно менять код и делать коммиты, пока основная ветка main остаётся на прежнем коммите. При переключении Git обновит файлы в той же папке. Перед переключением сохрани работу и проверь статус.</p>
+<pre><code>git branch --show-current
+git switch -c fix-price
+git add price.py
+git commit -m "Исправляю цену"
+git switch main
+git merge fix-price</code></pre>
+<p>Флаг <code>-c</code> создаёт ветку и переключает на неё. Команда merge принимает изменения в ту ветку, на которой ты сейчас стоишь. В примере это main. Если main не продвинулась отдельно, Git может просто переместить её на уже готовый коммит. Это называется Fast-forward.</p>
+<p>Если в двух ветках по-разному поменяли одну и ту же строку, Git может остановить слияние. В файле будут маркеры. Между <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> и <code>=======</code> находится текущая версия. Ниже идёт входящая версия до <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. Оставь требуемый текст, убери маркеры, сохрани, подготовь файл и заверши слияние коммитом.</p>
+<h3>8. Отправка ветки</h3>
+<pre><code>git remote -v
+git push -u origin fix-price
+git branch -vv</code></pre>
+<p>Имя origin обозначает адрес другого репозитория. Первая команда показывает адрес. Вторая отправляет коммиты ветки fix-price, а флаг -u запоминает связь с веткой на другой стороне. Третья команда показывает, с чем связаны твои ветки. Файлы без коммита не отправляются.</p>
+<p class="tip">В этой работе origin указывает на <code>../origin.git</code>, соседнюю папку внутри учебного архива. Отправка настоящая и локальная. Реальный аккаунт и доступ к сети не требуются.</p>
+<a class="primary" href="#tasks">Перейти к 23 заданиям →</a>
+</section>
+<section id="tasks"><div class="paper"><div class="eyebrow">02 &nbsp; / &nbsp; Практика</div><h2>Попробуй сам</h2><p>Работай по порядку. Сохраняй правки через <kbd>⌘S</kbd>. После каждого шага отметь галочкой то, что получилось. Условия и подсказки можно читать без готовых ответов.</p><div class="quiet" id="save">Отметки остаются в этой копии памятки. На сайт они не отправляются.</div></div>
+<div class="block"><small>01–09 · project</small><h3>Чтение файлов и отчёты</h3><p>Здесь ты работаешь в терминале. До задания 11 Git не требуется.</p></div>
+<article class="item" id="t1"><div class="meta"><b>project</b>Платформа · №6</div><label><input type="checkbox" value="1"><span><span class="taskno">01</span> Проверь каталог до поиска</span></label><p>Введи <code>dir="data/notes.txt"</code>. Узнай, указывает ли переменная на папку. Повтори проверку с <code>dir="data"</code>. Нужен вывод «Папка» или «Не папка».</p><details class="hint"><summary>Подсказка</summary><p>Существовать может и обычный файл. Выбери проверку именно типа «каталог».</p></details></article>
+<article class="item" id="t2"><div class="meta"><b>project</b>Платформа · №7</div><label><input type="checkbox" value="2"><span><span class="taskno">02</span> Найди все таблицы CSV</span></label><p>Найди внутри <code>data</code> все обычные файлы с расширением CSV. Учти строчные и заглавные буквы. Папки и заметки в результат попадать не должны.</p><details class="hint"><summary>Подсказка</summary><p>Звёздочку в шаблоне помести в кавычки. Выбери поиск по имени без учёта регистра.</p></details></article>
+<article class="item" id="t3"><div class="meta"><b>project</b>Платформа · №8</div><label><input type="checkbox" value="3"><span><span class="taskno">03</span> Сохрани все фотографии</span></label><p>Посмотри содержимое <code>images</code>. Скопируй <code>incoming/cover.jpg</code> в эту папку с первым свободным суффиксом, начиная с 1. Сохрани все старые файлы. Учебные JPG пустые, важны только имена.</p><details class="hint"><summary>Подсказка</summary><p>Проверь номера по порядку. Новое имя задаётся в пути назначения. Для защиты от замены используй флаг -n.</p></details></article>
+<article class="item" id="t4"><div class="meta"><b>project</b>Платформа · №9</div><label><input type="checkbox" value="4"><span><span class="taskno">04</span> Сколько строк с ошибками?</span></label><p>Открой <code>app.log</code>. Сначала посчитай глазами, сколько строк содержит слово error в любом регистре. Проверь число одной командой. Два совпадения в строке считай один раз.</p><details class="hint"><summary>Подсказка</summary><p>Один флаг отключает учёт регистра, другой подсчитывает подходящие строки.</p></details></article>
+<article class="item" id="t5"><div class="meta"><b>project</b>Платформа · №10</div><label><input type="checkbox" value="5"><span><span class="taskno">05</span> Сгруппируй имена</span></label><p>В файле <code>users.txt</code> одно имя на строку. Выведи каждое имя один раз и количество его появлений. Сделай это одним конвейером.</p><details class="hint"><summary>Подсказка</summary><p>Сначала расположи одинаковые имена рядом. Затем сосчитай подряд идущие повторения.</p></details></article>
+<article class="item" id="t6"><div class="meta"><b>project</b>Платформа · №11</div><label><input type="checkbox" value="6"><span><span class="taskno">06</span> Убери отладочные строки</span></label><p>Покажи содержимое <code>app.log</code> без строк с меткой DEBUG с помощью sed. Убедись, что в самом журнале эти строки сохранились.</p><details class="hint"><summary>Подсказка</summary><p>Команда d пропускает выбранную строку в выводе. Здесь достаточно обычного запуска без редактирования на месте.</p></details></article>
+<article class="item" id="t7"><div class="meta"><b>project</b>Платформа · №12</div><label><input type="checkbox" value="7"><span><span class="taskno">07</span> Выбери поле с суммой</span></label><p>Открой <code>order.csv</code>. В нём одна запись без заголовка, поля идут в порядке «номер, имя, город, сумма». Выведи только сумму. Какое поле для этого нужно?</p><details class="hint"><summary>Подсказка</summary><p>Передай запятую как разделитель. В awk нумерация полей начинается с единицы.</p></details></article>
+<article class="item" id="t8"><div class="meta"><b>project</b>Платформа · №13</div><label><input type="checkbox" value="8"><span><span class="taskno">08</span> Верни номер проблемной строки</span></label><p>Найди в <code>broken.csv</code> номер первой строки с пустой суммой или пометкой NULL. Заголовок имеет номер 1. Сумма 0 допустима.</p><details class="hint"><summary>Подсказка</summary><p>Пропусти заголовок, проверь второе поле и закончи просмотр сразу после первого совпадения.</p></details></article>
+<article class="item" id="t9"><div class="meta"><b>project</b>Платформа · №14</div><label><input type="checkbox" value="9"><span><span class="taskno">09</span> Сверь итоговый отчёт</span></label><p>Открой <code>payments.csv</code> и вручную сложи только платежи строго больше 100. Получи ту же сумму одной командой. Выведи одно число.</p><details class="hint"><summary>Подсказка</summary><p>Внутри скобок накапливай сумму. Выводи её один раз после чтения файла.</p></details></article>
+<div class="block"><small>10–11 · project → project/scripts</small><h3>Переход между папками и первый репозиторий</h3><p>Начни в project. После задания 10 останься в scripts.</p></div>
+<article class="item" id="t10"><div class="meta"><b>project</b>Платформа · №15</div><label><input type="checkbox" value="10"><span><span class="taskno">10</span> Найди скрипт</span></label><p>Из <code>project</code> зайди в <code>data</code>. Теперь перейди одной командой в соседнюю папку <code>scripts</code> через относительный путь. Проверь, что видишь <code>load.py</code>. Останься там.</p><details class="hint"><summary>Подсказка</summary><p>У двух папок общий родитель. Начни путь с двух точек и укажи имя нужной папки.</p></details></article>
+<article class="item" id="t11"><div class="meta"><b>project/scripts</b>Платформа · №16</div><label><input type="checkbox" value="11"><span><span class="taskno">11</span> Начни историю проекта</span></label><p>В <code>project/scripts</code> лежит скрипт. Создай репозиторий прямо в этой папке. Проверь, где Git видит корень проекта. Коммит пока не нужен.</p><details class="hint"><summary>Подсказка</summary><p>Здесь ещё нет папки .git. Проверь путь до начала работы.</p></details></article>
+<div class="block"><small>12–16 · orders</small><h3>Что попадёт в коммит</h3><p>Открой терминал в orders. Там уже есть первый коммит и правки. Сохраняй файлы в VS Code перед каждой проверкой.</p></div>
+<article class="item" id="t12"><div class="meta"><b>orders</b>Платформа · №17</div><label><input type="checkbox" value="12"><span><span class="taskno">12</span> Прочитай статус</span></label><p>Открой терминал в <code>orders</code>. Выведи краткий статус. Какие два файла уже знакомы Git? Какой один файл он видит впервые? Ничего пока не добавляй.</p><details class="hint"><summary>Подсказка</summary><p>Найди строку с двумя вопросительными знаками.</p></details></article>
+<article class="item" id="t13"><div class="meta"><b>orders</b>Платформа · №18</div><label><input type="checkbox" value="13"><span><span class="taskno">13</span> Выбери один файл</span></label><p>В <code>orders</code> сделай копию <code>sample.csv</code> под именем <code>dump.csv</code>. Подготовь к коммиту только <code>load.py</code>. Проверь список подготовленных имён.</p><details class="hint"><summary>Подсказка</summary><p>Передай команде подготовки конкретный путь. Точка захватила бы и другие изменения.</p></details></article>
+<article class="item" id="t14"><div class="meta"><b>orders</b>Платформа · №19</div><label><input type="checkbox" value="14"><span><span class="taskno">14</span> Сохрани первый снимок</span></label><p>Добавь любую строку в <code>notes.md</code> и сохрани файл. Создай коммит «Загружаю заказы» из уже подготовленной версии. Убедись, что в коммит попал только скрипт.</p><details class="hint"><summary>Подсказка</summary><p>Ничего дополнительно не добавляй. Файл был подготовлен на предыдущем шаге.</p></details></article>
+<article class="item" id="t15"><div class="meta"><b>orders</b>Платформа · №20</div><label><input type="checkbox" value="15"><span><span class="taskno">15</span> Какая версия попадёт в коммит?</span></label><p>В <code>load.py</code> замени 100 на 200. Сохрани файл и подготовь его. Теперь замени 200 на 300 и снова сохрани, без повторной подготовки. Сделай коммит «Размер пакета». Сравни версию в коммите с файлом на диске.</p><details class="hint"><summary>Подсказка</summary><p>Останавливайся между действиями. Сохранить в редакторе и подготовить в Git — два разных шага. Сначала предскажи итог.</p></details></article>
+<article class="item" id="t16"><div class="meta"><b>orders</b>Платформа · №21</div><label><input type="checkbox" value="16"><span><span class="taskno">16</span> Проверь изменения до сохранения</span></label><p>Подготовь оставшуюся версию с 300. После этого запиши в <code>load.py</code> число 400 и сохрани. По отдельности посмотри будущий коммит и последнюю правку. Коммит не создавай.</p><details class="hint"><summary>Подсказка</summary><p>У двух сравнений одна общая точка — индекс. Одно сравнивает его с HEAD, другое с рабочим файлом.</p></details></article>
+<div class="block"><small>17–22 · team</small><h3>История, ветки и конфликт</h3><p>Открой терминал в team. Начальная ветка main. Состояние из каждого шага нужно для следующего.</p></div>
+<article class="item" id="t17"><div class="meta"><b>team</b>Платформа · №22</div><label><input type="checkbox" value="17"><span><span class="taskno">17</span> Найди нужную версию</span></label><p>Открой терминал в <code>team</code>. Изучи реальную историю. Найди коммит сразу перед «Добавляю кэш». Назови его заголовок и ID. Затем найди ту же строку в <code>history.txt</code>. Для ответа на платформе используй ID из файла.</p><details class="hint"><summary>Подсказка</summary><p>В этой линейной истории свежие записи сверху. Смотри на строку ниже коммита с кэшем.</p></details></article>
+<article class="item" id="t18"><div class="meta"><b>team</b>Платформа · №23</div><label><input type="checkbox" value="18"><span><span class="taskno">18</span> Отдели выгрузки от кода</span></label><p>В корне <code>team</code> создай файл <code>.gitignore</code>. Скрой новые CSV только непосредственно в корневой папке <code>raw</code>. Файлы <code>raw/readme.md</code> и <code>tests/sample.csv</code> должны остаться видны. Проверь правило. Сохрани правило и эти два видимых файла одним коммитом.</p><details class="hint"><summary>Подсказка</summary><p>Первая косая черта привязывает правило к корню. Нужен шаблон с одной звёздочкой. Введи правило в файл и сохрани его.</p></details></article>
+<article class="item" id="t19"><div class="meta"><b>team</b>Платформа · №24</div><label><input type="checkbox" value="19"><span><span class="taskno">19</span> Создай ветку для эксперимента</span></label><p>Находясь в <code>main</code>, создай ветку <code>clean-data</code> и сразу перейди в неё одной командой. Проверь имя ветки. В <code>settings.py</code> замени 20 на 50 и сохрани. Закоммить эту правку в новой ветке.</p><details class="hint"><summary>Подсказка</summary><p>Для создания ветки одновременно с переходом используй флаг -c. Перед правкой проверь активную ветку.</p></details></article>
+<article class="item" id="t20"><div class="meta"><b>team</b>Платформа · №25</div><label><input type="checkbox" value="20"><span><span class="taskno">20</span> Верни результат в main</span></label><p>Вернись в <code>main</code>. Проверь старый лимит, влей <code>clean-data</code> в <code>main</code> и снова проверь лимит. Останься в <code>main</code>.</p><details class="hint"><summary>Подсказка</summary><p>Текущая ветка принимает изменения. В аргументе укажи источник.</p></details></article>
+<article class="item" id="t21"><div class="meta"><b>team</b>Платформа · №26</div><label><input type="checkbox" value="21"><span><span class="taskno">21</span> Разреши конфликт двух правок</span></label><p>В <code>main</code> влей подготовленную ветку <code>larger-batch</code>. Обе ветки меняли одну строку. По требованию команды итоговый лимит равен 100. Удали маркеры, оставь одну строку, сохрани и заверши слияние. Проверь статус.</p><details class="hint"><summary>Подсказка</summary><p>Сообщение CONFLICT ожидаемо. Открой settings.py. Верхняя часть внутри маркеров показывает твою ветку, нижняя — входящую. Вручную оставь в файле только требуемую строку.</p></details></article>
+<article class="item" id="t22"><div class="meta"><b>team</b>Платформа · №27</div><label><input type="checkbox" value="22"><span><span class="taskno">22</span> Покажи ветку напарнику</span></label><p>От текущей <code>main</code> создай ветку <code>report</code> и перейди в неё. Проверь, что origin указывает на <code>../origin.git</code>. Впервые отправь ветку на origin и настрой связь для будущих отправок. Подтверди результат.</p><details class="hint"><summary>Подсказка</summary><p>В рабочей папке team уже настроен локальный учебный адрес. При другом адресе остановись и проверь, где открыт терминал.</p></details></article>
+<div class="block"><small>23 · review</small><h3>Последняя проверка</h3><p>Открой терминал в review. Здесь два файла уже подготовлены для коммита.</p></div>
+<article class="item" id="t23"><div class="meta"><b>review</b>Платформа · №28</div><label><input type="checkbox" value="23"><span><span class="taskno">23</span> Проверь работу перед отправкой</span></label><p>Открой терминал в <code>review</code>. Два новых файла уже подготовлены. Сними с подготовки только <code>sample.csv</code>, сохрани его на диске и проверь, что в следующем коммите изменится только <code>load.py</code>. Заметки не трогай.</p><details class="hint"><summary>Подсказка</summary><p>Работай только с индексом. Без флага --staged команда восстановления имеет другой смысл.</p></details></article>
+<div class="footerlink"><a href="#tasks">К началу заданий ↑</a><a class="primary" href="#answers">Открыть список решений →</a></div></section>
+<section id="answers"><div class="paper"><div class="eyebrow">03 &nbsp; / &nbsp; Самопроверка</div><h2>Решения по одному</h2><p>Выбери только нужный номер. Сначала проверь папку в заголовке. Там, где нужно править файл в редакторе, прочитай шаг до конца. Изменения уже сделаны? Сравни свой результат с описанием, повторять команды не нужно.</p><a href="#tasks">← Вернуться к списку заданий</a></div>
+<div class="block"><small>project</small><h3>Чтение файлов и отчёты</h3></div>
+<details class="solution" name="answer" id="a1"><summary><span class="taskno">01</span> Проверь каталог до поиска</summary><div class="inside"><div class="meta"><b>project</b>Платформа · №6</div><div class="label">В терминале</div><pre><code>dir="data/notes.txt"
+[[ -d "$dir" ]] &amp;&amp; echo "Папка" || echo "Не папка"
+dir="data"
+[[ -d "$dir" ]] &amp;&amp; echo "Папка" || echo "Не папка"</code></pre><p>Сначала увидишь «Не папка», потом «Папка». Значение переменной меняется, сама проверка остаётся той же.</p><div class="key">Ответ для тренажёра &nbsp;<code>[[ -d "$dir" ]]</code></div><a href="#t1">← К заданию 1</a></div></details>
+<details class="solution" name="answer" id="a2"><summary><span class="taskno">02</span> Найди все таблицы CSV</summary><div class="inside"><div class="meta"><b>project</b>Платформа · №7</div><div class="label">В терминале</div><pre><code>find data -type f -iname "*.csv"</code></pre><p>Нужны два пути, <code>data/sales.csv</code> и <code>data/prices.CSV</code>. Порядок может различаться.</p><div class="key">Ответ для тренажёра &nbsp;<code>find data -type f -iname "*.csv"</code></div><a href="#t2">← К заданию 2</a></div></details>
+<details class="solution" name="answer" id="a3"><summary><span class="taskno">03</span> Сохрани все фотографии</summary><div class="inside"><div class="meta"><b>project</b>Платформа · №8</div><div class="label">В терминале</div><pre><code>ls images
+cp -n incoming/cover.jpg images/cover_2.jpg
+ls images</code></pre><p>Имя без номера и номера 1 и 3 заняты. После копирования в папке четыре файла. Пропущенный номер подходит первым.</p><div class="key">Ответ для тренажёра &nbsp;<code>cover_2.jpg</code></div><a href="#t3">← К заданию 3</a></div></details>
+<details class="solution" name="answer" id="a4"><summary><span class="taskno">04</span> Сколько строк с ошибками?</summary><div class="inside"><div class="meta"><b>project</b>Платформа · №9</div><div class="label">В терминале</div><pre><code>grep -in "error" app.log
+grep -ic "error" app.log</code></pre><p>Подходят строки 2, 3 и 5. В третьей слово встречается дважды, но строка одна. Флаг -n у первой команды показывает номера.</p><div class="key">Ответ для тренажёра &nbsp;<code>3</code></div><a href="#t4">← К заданию 4</a></div></details>
+<details class="solution" name="answer" id="a5"><summary><span class="taskno">05</span> Сгруппируй имена</summary><div class="inside"><div class="meta"><b>project</b>Платформа · №10</div><div class="label">В терминале</div><pre><code>sort users.txt | uniq -c</code></pre><p>Получится три группы. У ira две строки, у max три, у oleg одна. Сумма количеств должна равняться числу строк в файле.</p><div class="key">Ответ для тренажёра &nbsp;<code>sort users.txt | uniq -c</code></div><a href="#t5">← К заданию 5</a></div></details>
+<details class="solution" name="answer" id="a6"><summary><span class="taskno">06</span> Убери отладочные строки</summary><div class="inside"><div class="meta"><b>project</b>Платформа · №11</div><div class="label">В терминале</div><pre><code>sed "/DEBUG/d" app.log
+grep "DEBUG" app.log</code></pre><p>Сначала увидишь пять строк. Вторая команда заново прочитает журнал и найдёт две отладочные строки. Их я добавил к исходному примеру для проверки фильтра.</p><div class="key">Ответ для тренажёра &nbsp;<code>sed "/DEBUG/d" app.log</code></div><a href="#t6">← К заданию 6</a></div></details>
+<details class="solution" name="answer" id="a7"><summary><span class="taskno">07</span> Выбери поле с суммой</summary><div class="inside"><div class="meta"><b>project</b>Платформа · №12</div><div class="label">В терминале</div><pre><code>awk -F, '{print $4}' order.csv</code></pre><p>В записи <code>205,Максим,Рига,120</code> четвёртое поле содержит 120. На платформе требуется обозначение поля.</p><div class="key">Ответ для тренажёра &nbsp;<code>$4</code></div><a href="#t7">← К заданию 7</a></div></details>
+<details class="solution" name="answer" id="a8"><summary><span class="taskno">08</span> Верни номер проблемной строки</summary><div class="inside"><div class="meta"><b>project</b>Платформа · №13</div><div class="label">В терминале</div><pre><code>awk -F, 'NR &gt; 1 &amp;&amp; ($2 == "" || $2 == "NULL") {print NR; exit}' broken.csv</code></pre><p>В строке 3 записан допустимый ноль. В строке 4 после запятой ничего нет. До следующего пропуска обработка уже не дойдёт.</p><div class="key">Ответ для тренажёра &nbsp;<code>4</code></div><a href="#t8">← К заданию 8</a></div></details>
+<details class="solution" name="answer" id="a9"><summary><span class="taskno">09</span> Сверь итоговый отчёт</summary><div class="inside"><div class="meta"><b>project</b>Платформа · №14</div><div class="label">В терминале</div><pre><code>awk -F, 'NR &gt; 1 &amp;&amp; $2 &gt; 100 {total += $2} END {print total}' payments.csv</code></pre><p>100 не проходит строгую границу. В сумму вошли 140 и 110. Заголовок пропущен.</p><div class="key">Ответ для тренажёра &nbsp;<code>250</code></div><a href="#t9">← К заданию 9</a></div></details>
+<div class="block"><small>project → project/scripts</small><h3>Переход между папками и первый репозиторий</h3></div>
+<details class="solution" name="answer" id="a10"><summary><span class="taskno">10</span> Найди скрипт</summary><div class="inside"><div class="meta"><b>project</b>Платформа · №15</div><div class="label">В терминале</div><pre><code>cd data
+cd ../scripts
+pwd
+ls</code></pre><p>В конце пути будет <code>project/scripts</code>. Первая команда создаёт начальные условия. Сам переход из data занимает одну строку.</p><div class="key">Ответ для тренажёра &nbsp;<code>cd ../scripts</code></div><a href="#t10">← К заданию 10</a></div></details>
+<details class="solution" name="answer" id="a11"><summary><span class="taskno">11</span> Начни историю проекта</summary><div class="inside"><div class="meta"><b>project/scripts</b>Платформа · №16</div><div class="label">В терминале</div><pre><code>pwd
+git init
+git rev-parse --show-toplevel
+git status --short</code></pre><p>Корень репозитория должен заканчиваться на <code>project/scripts</code>. Появится <code>?? load.py</code>. Имя первой ветки зависит от настроек. Дальше используется другая папка.</p><div class="key">Ответ для тренажёра &nbsp;<code>git init</code></div><a href="#t11">← К заданию 11</a></div></details>
+<div class="block"><small>orders</small><h3>Что попадёт в коммит</h3></div>
+<details class="solution" name="answer" id="a12"><summary><span class="taskno">12</span> Прочитай статус</summary><div class="inside"><div class="meta"><b>orders</b>Платформа · №17</div><div class="label">В терминале</div><pre><code>git status --short</code></pre><p>У README.md и load.py буква M стоит справа, правки пока на диске. У sample.csv два вопросительных знака. Это новый файл.</p><div class="key">Ответ для тренажёра &nbsp;<code>sample.csv</code></div><a href="#t12">← К заданию 12</a></div></details>
+<details class="solution" name="answer" id="a13"><summary><span class="taskno">13</span> Выбери один файл</summary><div class="inside"><div class="meta"><b>orders</b>Платформа · №18</div><div class="label">В терминале</div><pre><code>cp -n sample.csv dump.csv
+git add load.py
+git diff --staged --name-only</code></pre><p>В списке только load.py. Даже если остальные файлы отображаются в статусе, они не подготовлены.</p><div class="key">Ответ для тренажёра &nbsp;<code>git add load.py</code></div><a href="#t13">← К заданию 13</a></div></details>
+<details class="solution" name="answer" id="a14"><summary><span class="taskno">14</span> Сохрани первый снимок</summary><div class="inside"><div class="meta"><b>orders</b>Платформа · №19</div><div class="label">Сначала добавь строку в notes.md и сохрани через ⌘S. Затем в терминале</div><pre><code>git commit -m "Загружаю заказы"
+git show --name-only --oneline HEAD
+git status --short</code></pre><p>В последнем коммите изменён только load.py. Изменения заметок и README остались в рабочей папке. Файл load.py в последнем коммите содержит <code>batch = 100</code>.</p><div class="key">Ответ для тренажёра &nbsp;<code>git commit -m "Загружаю заказы"</code></div><a href="#t14">← К заданию 14</a></div></details>
+<details class="solution" name="answer" id="a15"><summary><span class="taskno">15</span> Какая версия попадёт в коммит?</summary><div class="inside"><div class="meta"><b>orders</b>Платформа · №20</div><div class="label">Сначала поставь batch = 200 в load.py и сохрани. Затем в терминале</div><pre><code>git add load.py</code></pre><p>Теперь в VS Code запиши <code>batch = 300</code>, сохрани и выполни команды ниже. Снимок хранит подготовленное значение, на диске останется 300.</p><div class="label">Следующий шаг в терминале</div><pre><code>git commit -m "Размер пакета"
+git show HEAD:load.py
+cat load.py</code></pre><div class="key">Ответ для тренажёра &nbsp;<code>200</code></div><a href="#t15">← К заданию 15</a></div></details>
+<details class="solution" name="answer" id="a16"><summary><span class="taskno">16</span> Проверь изменения до сохранения</summary><div class="inside"><div class="meta"><b>orders</b>Платформа · №21</div><div class="label">В терминале</div><pre><code>git add load.py</code></pre><p>После первой команды запиши <code>batch = 400</code> в VS Code и сохрани. Первое сравнение ниже покажет 200 → 300. Второе покажет 300 → 400. В кратком статусе увидишь MM у load.py.</p><div class="label">Следующий шаг в терминале</div><pre><code>git diff --staged
+git diff -- load.py
+git status --short</code></pre><div class="key">Ответ для тренажёра &nbsp;<code>git diff --staged</code></div><a href="#t16">← К заданию 16</a></div></details>
+<div class="block"><small>team</small><h3>История, ветки и конфликт</h3></div>
+<details class="solution" name="answer" id="a17"><summary><span class="taskno">17</span> Найди нужную версию</summary><div class="inside"><div class="meta"><b>team</b>Платформа · №22</div><div class="label">В терминале</div><pre><code>git log --oneline
+cat history.txt
+git show HEAD~2:report.py</code></pre><p>Нужный заголовок — «Считаю выручку». В учебном репозитории идентификатор начинается с 76455ca, в примере на платформе он другой. HEAD~2 означает два шага назад от текущего коммита. Последняя команда показывает расчёт до появления кэша.</p><div class="key">Ответ для тренажёра &nbsp;<code>22cf986</code></div><a href="#t17">← К заданию 17</a></div></details>
+<details class="solution" name="answer" id="a18"><summary><span class="taskno">18</span> Отдели выгрузки от кода</summary><div class="inside"><div class="meta"><b>team</b>Платформа · №23</div><div class="label">Впиши в файл .gitignore и сохрани через ⌘S</div><pre><code>/raw/*.csv</code></pre><p>Первая строка — содержимое файла .gitignore. Команды для терминала идут ниже. В статусе должны остаться .gitignore, raw/readme.md и tests/sample.csv. Команда check-ignore назовёт правило, закрывшее raw/orders.csv.</p><div class="label">Следующий шаг в терминале</div><pre><code>git status --short -uall
+git check-ignore -v raw/orders.csv
+git add .gitignore raw/readme.md tests/sample.csv
+git commit -m "Отделяю выгрузки от примеров"</code></pre><div class="key">Ответ для тренажёра &nbsp;<code>/raw/*.csv</code></div><a href="#t18">← К заданию 18</a></div></details>
+<details class="solution" name="answer" id="a19"><summary><span class="taskno">19</span> Создай ветку для эксперимента</summary><div class="inside"><div class="meta"><b>team</b>Платформа · №24</div><div class="label">В терминале</div><pre><code>git switch -c clean-data
+git branch --show-current</code></pre><p>После двух команд открой <code>team/settings.py</code>, поставь <code>limit = 50</code> и сохрани. Выполни команды ниже. Последняя покажет старую версию в main, где лимит пока равен 20.</p><div class="label">Следующий шаг в терминале</div><pre><code>git add settings.py
+git commit -m "Меняю лимит на 50"
+git show main:settings.py</code></pre><div class="key">Ответ для тренажёра &nbsp;<code>git switch -c clean-data</code></div><a href="#t19">← К заданию 19</a></div></details>
+<details class="solution" name="answer" id="a20"><summary><span class="taskno">20</span> Верни результат в main</summary><div class="inside"><div class="meta"><b>team</b>Платформа · №25</div><div class="label">В терминале</div><pre><code>git switch main
+cat settings.py
+git merge clean-data
+cat settings.py</code></pre><p>До объединения увидишь 20. После него должно быть 50. Git может вывести Fast-forward. В этой истории достаточно сдвинуть указатель main на уже готовый коммит.</p><div class="key">Ответ для тренажёра &nbsp;<code>git merge clean-data</code></div><a href="#t20">← К заданию 20</a></div></details>
+<details class="solution" name="answer" id="a21"><summary><span class="taskno">21</span> Разреши конфликт двух правок</summary><div class="inside"><div class="meta"><b>team</b>Платформа · №26</div><div class="label">В терминале</div><pre><code>git merge larger-batch
+git status --short</code></pre><p>Ожидается конфликт UU. В VS Code открой <code>team/settings.py</code>. Замени всё содержимое единственной строкой <code>limit = 100</code>, без маркеров. Сохрани. Затем выполни команды ниже. Итоговый краткий статус должен быть пустым.</p><div class="label">Следующий шаг в терминале</div><pre><code>git add settings.py
+git commit -m "Согласовываю лимит 100"
+git status --short
+git log --oneline --graph --all</code></pre><div class="key">Ответ для тренажёра &nbsp;<code>limit = 100</code></div><a href="#t21">← К заданию 21</a></div></details>
+<details class="solution" name="answer" id="a22"><summary><span class="taskno">22</span> Покажи ветку напарнику</summary><div class="inside"><div class="meta"><b>team</b>Платформа · №27</div><div class="label">В терминале</div><pre><code>git switch -c report
+git remote -v</code></pre><p>Убедись, что путь равен <code>../origin.git</code>. Затем выполни команды ниже. Флаг -u запоминает связь. В выводе ищи <code>[origin/report]</code>. Отправка идёт в локальный репозиторий из архива, в интернет ничего не публикуется.</p><div class="label">Следующий шаг в терминале</div><pre><code>git push -u origin report
+git branch -vv</code></pre><div class="key">Ответ для тренажёра &nbsp;<code>git push -u origin report</code></div><a href="#t22">← К заданию 22</a></div></details>
+<div class="block"><small>review</small><h3>Последняя проверка</h3></div>
+<details class="solution" name="answer" id="a23"><summary><span class="taskno">23</span> Проверь работу перед отправкой</summary><div class="inside"><div class="meta"><b>review</b>Платформа · №28</div><div class="label">В терминале</div><pre><code>git status --short
+git restore --staged sample.csv
+git diff --staged --name-only
+ls sample.csv
+git status --short</code></pre><p>В индексе остался только load.py. Файл sample.csv остался в папке. В кратком статусе у него и у notes.md будет по два вопросительных знака.</p><div class="key">Ответ для тренажёра &nbsp;<code>git restore --staged sample.csv</code></div><a href="#t23">← К заданию 23</a></div></details>
+<div class="footerlink"><a href="#answers">К началу решений ↑</a><a href="#tasks">Вернуться к заданиям →</a></div></section></main><footer>Учебная копия · Отметки хранятся локально, когда браузер разрешает это. Чтобы повторить практику с чистого листа, распакуй исходный архив в новую папку.</footer>
+<script>
+const take=id=>document.getElementById(id);
+function route(){
+ const id=location.hash.slice(1),task=/^t([1-9]|1[0-9]|2[0-3])$/.test(id);
+ const part=task?'tasks':(id==='tasks'||id==='answers'?id:'learn');
+ for(const name of ['learn','tasks','answers'])take(name).hidden=name!==part;
+ document.querySelectorAll('nav a').forEach(a=>{a.classList.toggle('active',a.hash==='#'+part);if(a.hash==='#'+part)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.querySelectorAll('.solution[open]').forEach(x=>x.open=false);
+ if(task)take(id).scrollIntoView({block:'center'});else window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+route();
+const sol=Array.from(document.querySelectorAll('.solution'));
+sol.forEach(x=>x.addEventListener('toggle',()=>{if(x.open)sol.forEach(y=>{if(y!==x)y.open=false})}));
+const boxes=Array.from(document.querySelectorAll('.item input'));
+const storeKey='praktika.git20.v1.'+location.pathname;
+try{const done=JSON.parse(localStorage.getItem(storeKey)||'[]');boxes.forEach(b=>b.checked=done.includes(b.value))}catch(e){take('save').textContent='Отметки доступны до закрытия страницы. Браузер ограничил их сохранение.'}
+function update(write){
+ const values=boxes.filter(b=>b.checked).map(b=>b.value);
+ boxes.forEach(b=>b.closest('.item').classList.toggle('done',b.checked));
+ take('progress').value=values.length;
+ take('counter').textContent=values.length+' из 23';
+ if(write)try{localStorage.setItem(storeKey,JSON.stringify(values));take('save').textContent='Галочки сохранены в этом браузере. На сайт они не отправляются.'}catch(e){take('save').textContent='Галочки сохранятся до закрытия страницы.'}
+}
+boxes.forEach(b=>b.addEventListener('change',()=>update(true)));update(false);
+const frames=[[5,5,5,'Один и тот же limit = 5 везде.'],[10,5,5,'⌘S. Ты записал 10 в файл. Изменился только диск.'],[10,10,5,'git add. Теперь 10 подготовлено к коммиту.'],[15,10,5,'⌘S. Ты записал 15. Предскажи, какое число войдёт в коммит.'],[15,10,10,'git commit. В коммите 10. Число 15 пока только на диске.']];
+let step=0;
+function draw(){const f=frames[step];['disk','index','head','demotext'].forEach((id,i)=>take(id).textContent=f[i]);take('back').disabled=step===0;take('stepno').textContent=(step+1)+' из 5';take('next').textContent=step===4?'Сначала':'Следующий шаг →'}
+take('next').onclick=()=>{step=(step+1)%5;draw()};
+take('back').onclick=()=>{step=Math.max(0,step-1);draw()};
+draw();
+</script></body></html>

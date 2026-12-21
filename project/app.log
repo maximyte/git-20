@@ -1,0 +1,7 @@
+OK started
+Error timeout
+ERROR repeated error
+INFO retry
+error stopped
+DEBUG connection
+DEBUG retry=1
